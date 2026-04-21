@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Warm café palette — cream background, deep coffee foreground, sienna primary, tan accent */
+  --background: oklch(0.965 0.018 78);
+  --foreground: oklch(0.24 0.045 45);
+
+  --card: oklch(0.985 0.012 82);
+  --card-foreground: oklch(0.24 0.045 45);
+
+  --popover: oklch(0.985 0.012 82);
+  --popover-foreground: oklch(0.24 0.045 45);
+
+  --primary: oklch(0.42 0.095 48);
+  --primary-foreground: oklch(0.98 0.012 82);
+
+  --secondary: oklch(0.92 0.028 75);
+  --secondary-foreground: oklch(0.32 0.06 45);
+
+  --muted: oklch(0.92 0.025 78);
+  --muted-foreground: oklch(0.46 0.055 45);
+
+  --accent: oklch(0.72 0.085 60);
+  --accent-foreground: oklch(0.22 0.045 40);
+
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0.012 82);
+
+  --border: oklch(0.86 0.03 72);
+  --input: oklch(0.86 0.03 72);
+  --ring: oklch(0.45 0.08 48);
+
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-tajawal), 'Tajawal', 'Cairo', system-ui, sans-serif;
+  --font-serif: var(--font-amiri), 'Amiri', serif;
+  --font-display: var(--font-amiri), 'Amiri', serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "kern", "liga";
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Reveal-on-scroll utilities */
+  .reveal {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity 800ms ease-out, transform 800ms ease-out;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered children helper */
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity 700ms ease-out, transform 700ms ease-out;
+  }
+  .reveal-stagger.is-visible > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 60ms; }
+  .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 120ms; }
+  .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 180ms; }
+  .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 240ms; }
+  .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 300ms; }
+  .reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 360ms; }
+  .reveal-stagger.is-visible > *:nth-child(7) { transition-delay: 420ms; }
+  .reveal-stagger.is-visible > *:nth-child(8) { transition-delay: 480ms; }
+  .reveal-stagger.is-visible > *:nth-child(9) { transition-delay: 540ms; }
+  .reveal-stagger.is-visible > *:nth-child(10) { transition-delay: 600ms; }
+
+  .underline-draw {
+    position: relative;
+  }
+  .underline-draw::after {
+    content: "";
+    position: absolute;
+    bottom: -0.5rem;
+    right: 50%;
+    transform: translateX(50%);
+    height: 2px;
+    width: 0;
+    background-color: var(--primary);
+    transition: width 900ms ease-out 200ms;
+  }
+  .underline-draw.is-visible::after {
+    width: 3.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-stagger > *,
+    .underline-draw::after {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .underline-draw::after {
+      width: 3.5rem !important;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
